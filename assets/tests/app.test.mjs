@@ -50,7 +50,6 @@ test("a month shows its festivals, turns the pages and converts dates", async ()
   await page.click('[data-also="islamic"]');
   await page.waitForSelector('[data-also="islamic"][aria-pressed="false"]');
   assert.match(await text(".events"), /نوروز/);
-  assert.equal(await page.locator(".events a[target]").first().getAttribute("href"), "https://jmazyar.github.io/Shahnameh/#/read/19");
   assert.equal(await page.locator(".grid .day").count(), 31);
   await page.click('.month-head [data-turn="prev"]');
   await heading(/اسفند ۱۴۰۴/);
@@ -78,6 +77,12 @@ test("a whole year is shown in seasons", async () => {
   assert.equal(await page.locator(".small-month .grid > :not(:empty)").count(), 365);
   await page.click('[data-also="gregorian"]');
   await page.waitForFunction(() => /۲۲ ژوئن ۲۰۲۶/.test(document.querySelector(".season-name.summer").innerText));
+  const first = () => page.evaluate(() => [...document.querySelector(".small-month .grid > :not(:empty)").children].map((x) => x.textContent));
+  assert.deepEqual(await first(), ["۱", "21"]);
+  await page.click('[data-also="islamic"]');
+  await page.waitForFunction(() => document.querySelectorAll(".small-month .grid small").length === 730);
+  assert.deepEqual(await first(), ["۱", "21", "۲"]);
+  assert.match(await page.locator(".small-month > b").first().textContent(), /^فروردین مارس – آوریل ۲۰۲۶ شوال/); // with spaces: otherwise the words join on a phone
   await page.click('.month-head [data-turn="prev"]');
   await heading(/۱۴۰۴/);
   await page.click('.small-month[href="#/1404-12-1"]');

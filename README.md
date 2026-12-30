@@ -9,8 +9,8 @@
 [![Visitors](https://hits.sh/github.com/jmazyar/Persian-Calendar.svg?label=visitors&color=1a3277)](https://hits.sh/github.com/jmazyar/Persian-Calendar/)
 
 <p align="center">
-  <a href="https://jmazyar.github.io/Persian-Calendar/"><img alt="باز کردن در مرورگر" height="52" src="https://img.shields.io/badge/%D8%A8%D8%A7%D8%B2%20%DA%A9%D8%B1%D8%AF%D9%86%20%D8%AF%D8%B1%20%D9%85%D8%B1%D9%88%D8%B1%DA%AF%D8%B1-1A3277?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
-  <a href="https://jmazyar.github.io/Persian-Calendar/#/install"><img alt="نصب برنامه" height="52" src="https://img.shields.io/badge/%D9%86%D8%B5%D8%A8%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D9%87-7C1F2C?style=for-the-badge&logo=pwa&logoColor=white"></a>
+  <a href="https://jmazyar.github.io/Persian-Calendar/"><img alt="باز کردن در مرورگر" height="52" src="assets/buttons/open.png"></a>
+  <a href="https://jmazyar.github.io/Persian-Calendar/#/install"><img alt="نصب برنامه" height="52" src="assets/buttons/install.png"></a>
 </p>
 
 <p align="center">
@@ -34,8 +34,8 @@
 
 - برنامه با **امروز** باز می‌شود. با زدن هر روز، تاریخ کامل، مناسبت‌ها و نام کهن آن روز را می‌بینید.
 - برای ماه پس، انگشت را به راست و برای ماه پیش، به چپ **بکشید**، مانند ورق زدن کتاب فارسی. در صفحه‌کلید، کلیدهای جهت‌دار همین کار را می‌کنند.
-- با دو دکمهٔ **میلادی** و **هجری قمری** این تاریخ‌ها را هم بیفزایید. برنامه انتخاب شما را به یاد می‌سپارد.
-- روزهای **سرخ** جمعه‌ها و تعطیلات رسمی ایران است و روزهای **خط‌دار** مناسبت یا جشنی دارد. جشن‌هایی که فردوسی از آن‌ها گفته، به جای خود در شاهنامه پیوند دارند.
+- با دو دکمهٔ **میلادی** و **هجری قمری** این تاریخ‌ها را هم، در ماه و در سال، زیر هر روز بیفزایید. برنامه انتخاب شما را به یاد می‌سپارد.
+- روزهای **سرخ** جمعه‌ها و تعطیلات رسمی ایران است و روزهای **خط‌دار** مناسبت یا جشنی دارد.
 - **سال** هر دوازده ماه را در چهار فصل و با نگاره‌هایشان نشان می‌دهد. برای باز کردن هر ماه، آن را برگزینید.
 - **تبدیل تاریخ** از خورشیدی به میلادی و برعکس.
 

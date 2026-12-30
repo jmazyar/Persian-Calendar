@@ -5,7 +5,7 @@ export default {
   prevMonth: "ماه پیش", nextMonth: "ماه پس", today: "امروز", prevYear: "سال پیش", nextYear: "سال پس", wholeYear: (y) => `سال ${y}`,
   seasons: ["بهار", "تابستان", "پاییز", "زمستان"], begins: (date) => `از ${date}`,
   yearKey: "سرخ: جمعه‌ها و تعطیلات رسمی ایران. خط‌دار: مناسبت‌ها و جشن‌ها. برای دیدن روزها، ماهی را برگزینید.",
-  holiday: "تعطیل", readIt: "خواندن در شاهنامه",
+  holiday: "تعطیل",
   gregorian: "میلادی", islamic: "هجری قمری", persian: "هجری خورشیدی", dayName: "نام کهن روز", thisMonth: "مناسبت‌های این ماه", noEvents: "مناسبتی نیست.",
   convert: "تبدیل تاریخ", from: "گاه‌شمار تاریخ", convertGo: "تبدیل", badDate: "چنین تاریخی نیست. روز، ماه و سال را بررسی کنید.",
   alsoShow: "نمایش تاریخ", smallNumbers: "عددهای کوچک: روز میلادی و سپس روز هجری قمری.",
