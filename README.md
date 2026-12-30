@@ -47,7 +47,7 @@
 - **نگاره‌ها:** نگاره‌های ماه‌ها و فصل‌ها با هوش مصنوعی و به شیوهٔ نگارگری ایرانی کشیده شده است.
 - **قلم‌ها:** Alegreya Sans، Noto Nastaliq Urdu و وزیرمتن، با [پروانهٔ آزاد قلم SIL](web/fonts/OFL.txt).
 
-نادرستی دیدید؟ لطفاً [این‌جا گزارش دهید](https://github.com/jmazyar/Persian-Calendar/issues). راهنمای کار روی برنامه در [assets/README.md](assets/README.md) است.
+راهنمای کار روی برنامه در [assets/README.md](assets/README.md) است.
 
 ## پروانه
 
