@@ -94,7 +94,7 @@ function showInstallHelp() {
   dialog.innerHTML = views.installHelp(Boolean(installPrompt));
   if (!dialog.open) dialog.showModal();
 }
-/** The address #/install, in the READMEs: today with this window. A browser installs only after a click in the page itself. */
+/** The address #/install, in the README: today with this window. A browser installs only after a click in the page itself. */
 function askToInstall() {
   history.replaceState(history.state, "", "#/"); // so that it does not open again with Back or a reload
   if (!installed.matches) showInstallHelp();

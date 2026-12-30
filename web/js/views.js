@@ -10,7 +10,7 @@ export function header({ page }) {
   return `<a class="brand" href="#/"><img src="icons/mark-96.png" alt="" width="44" height="44"><strong>${t.name}</strong></a>
 <nav aria-label="${t.name}">${link("#/", "month", t.month)}${link(`#/${toPersian(today()).y}`, "year", t.year)}</nav>`;
 }
-export const footer = () => `<span>${t.by}</span><a href="${SHAHNAMEH}">${t.shahnameh}</a><a href="https://github.com/jmazyar/Persian-Calendar" lang="en">GitHub</a><a href="https://github.com/sponsors/jmazyar">${t.sponsor}</a>`;
+export const footer = () => `<span>${t.by}</span><a href="https://github.com/jmazyar/Persian-Calendar" lang="en">GitHub</a><a href="https://github.com/sponsors/jmazyar">${t.sponsor}</a>`;
 
 const offer = `<div class="band" aria-hidden="true"></div>
 <section class="offline"><div><h2>${t.offTitle}</h2><p>${t.offText}</p></div><div class="buttons"><button type="button" class="button gold" data-install>${t.install}</button></div></section>`;

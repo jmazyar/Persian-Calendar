@@ -1,61 +1,56 @@
-# <img src="web/icons/icon-192.png" width="36" height="36" alt="" align="top"> Persian Calendar
+<div dir="rtl">
 
-**English** | [فارسی](README.fa.md)
+# <img src="web/icons/icon-192.png" width="36" height="36" alt="" align="top"> گاه‌شمار ایرانی
 
-The Persian (Solar Hijri) calendar with the public holidays of Iran, old festivals such as Nowruz, Mehregan and Yalda, and a painting in the style of old miniatures for every month. The app is in Persian. It runs in the browser on phones, tablets and computers, can be installed like an app, and works offline. It is created by Javad Mazyar and comes from his [Shahnameh app](https://github.com/jmazyar/Shahnameh).
+تقویم هجری خورشیدی با تعطیلات رسمی ایران، جشن‌های کهن مانند نوروز، مهرگان و یلدا، و برای هر ماه نگاره‌ای به شیوهٔ نگارگری ایرانی. برنامه در مرورگر گوشی، تبلت و رایانه باز می‌شود، می‌توان آن را نصب کرد، و بدون اینترنت هم کار می‌کند. سازندهٔ آن جواد مازیار است.
 
 [![Built with JavaScript](https://img.shields.io/badge/built%20with-JavaScript-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
 [![Installable web app](https://img.shields.io/badge/installable-PWA-5A0FC8?logo=pwa&logoColor=white)](https://web.dev/explore/progressive-web-apps)
 [![Visitors](https://hits.sh/github.com/jmazyar/Persian-Calendar.svg?label=visitors&color=1a3277)](https://hits.sh/github.com/jmazyar/Persian-Calendar/)
 
 <p align="center">
-  <a href="https://jmazyar.github.io/Persian-Calendar/"><img alt="Open in your browser" height="52" src="https://img.shields.io/badge/Open%20in%20your%20browser-1A3277?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
-  <a href="https://jmazyar.github.io/Persian-Calendar/#/install"><img alt="Install the app" height="52" src="https://img.shields.io/badge/Install%20the%20app-7C1F2C?style=for-the-badge&logo=pwa&logoColor=white"></a>
+  <a href="https://jmazyar.github.io/Persian-Calendar/"><img alt="باز کردن در مرورگر" height="52" src="https://img.shields.io/badge/%D8%A8%D8%A7%D8%B2%20%DA%A9%D8%B1%D8%AF%D9%86%20%D8%AF%D8%B1%20%D9%85%D8%B1%D9%88%D8%B1%DA%AF%D8%B1-1A3277?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
+  <a href="https://jmazyar.github.io/Persian-Calendar/#/install"><img alt="نصب برنامه" height="52" src="https://img.shields.io/badge/%D9%86%D8%B5%D8%A8%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D9%87-7C1F2C?style=for-the-badge&logo=pwa&logoColor=white"></a>
 </p>
 
 <p align="center">
-  <img src="assets/screenshots/month.webp" height="360" alt="The month of Mehr with its painting of a feast under a pomegranate tree, and the festival of Mehregan">
-  <img src="assets/screenshots/phone.webp" height="360" alt="Farvardin, the first month of the year, on a phone">
+  <img src="assets/screenshots/month.webp" height="360" alt="ماه مهر با نگارهٔ بزمی زیر درخت انار، و جشن مهرگان">
+  <img src="assets/screenshots/phone.webp" height="360" alt="فروردین، نخستین ماه سال، در گوشی">
 </p>
 
-## Contents
+## نصب
 
-- [Install](#install)
-- [Using the calendar](#using-the-calendar)
-- [Sources](#sources)
-- [License](#license)
+نشانی [jmazyar.github.io/Persian-Calendar](https://jmazyar.github.io/Persian-Calendar/) را باز کنید؛ به چیز دیگری نیاز نیست. برای آن‌که مانند یک برنامه، با نشان خودش و بدون اینترنت، در دستگاه شما بماند، [صفحهٔ نصب](https://jmazyar.github.io/Persian-Calendar/#/install) را باز کنید و دکمهٔ **نصب برنامه** را بزنید. اگر مرورگر شما این دکمه را نشان نمی‌دهد:
 
-## Install
+- **اندروید (کروم):** منوی **⋮** را باز کنید و «Install app» یا «Add to Home screen» را بزنید.
+- **آیفون و آیپد (سافاری):** دکمهٔ Share و سپس «Add to Home Screen» را بزنید.
+- **ویندوز، مک و لینوکس (کروم یا اج):** نشان نصب را در نوار نشانی بزنید.
 
-Open [jmazyar.github.io/Persian-Calendar](https://jmazyar.github.io/Persian-Calendar/). Nothing else is needed. To keep it like an app, with its own icon and offline use, [open the install page](https://jmazyar.github.io/Persian-Calendar/#/install) and tap **نصب برنامه** (Install the app). If your browser does not show that button:
+نام زیر نشان برنامه به زبان گوشی شماست: در گوشی فارسی «گاه‌شمار ایرانی»، در تاجیکی، روسی و چینی به همان زبان، و در زبان‌های دیگر «Persian Calendar». خود برنامه همیشه به فارسی است.
 
-- **Android (Chrome):** menu **⋮ → Install app** or **Add to Home screen**.
-- **iPhone and iPad (Safari):** **Share → Add to Home Screen**.
-- **Windows, macOS, Linux (Chrome or Edge):** the install icon in the address bar.
+پس از نخستین بازدید، برنامه با همهٔ نگاره‌هایش بدون اینترنت هم باز می‌شود (نزدیک به ۶ مگابایت).
 
-The name under the icon follows the language of your phone: گاه‌شمار ایرانی in Persian, Тақвими эронӣ in Tajik, Персидский календарь in Russian, 波斯历 in Chinese, and Persian Calendar in all other languages. The calendar itself is always in Persian.
+## شیوهٔ کار
 
-After the first visit the app also opens without internet, with all its paintings (about 6 MB).
+- برنامه با **امروز** باز می‌شود. با زدن هر روز، تاریخ کامل، مناسبت‌ها و نام کهن آن روز را می‌بینید.
+- برای ماه پس، انگشت را به راست و برای ماه پیش، به چپ **بکشید**، مانند ورق زدن کتاب فارسی. در صفحه‌کلید، کلیدهای جهت‌دار همین کار را می‌کنند.
+- با دو دکمهٔ **میلادی** و **هجری قمری** این تاریخ‌ها را هم بیفزایید. برنامه انتخاب شما را به یاد می‌سپارد.
+- روزهای **سرخ** جمعه‌ها و تعطیلات رسمی ایران است و روزهای **خط‌دار** مناسبت یا جشنی دارد. جشن‌هایی که فردوسی از آن‌ها گفته، به جای خود در شاهنامه پیوند دارند.
+- **سال** هر دوازده ماه را در چهار فصل و با نگاره‌هایشان نشان می‌دهد. برای باز کردن هر ماه، آن را برگزینید.
+- **تبدیل تاریخ** از خورشیدی به میلادی و برعکس.
 
-## Using the calendar
+گاه‌شمار سال‌های ۱۱۷۸ تا ۱۵۰۱ را در بر می‌گیرد. مناسبت‌های مذهبی به رؤیت ماه بستگی دارد و تاریخ رسمی در ایران شاید یک روز پس و پیش شود.
 
-- The app opens on **today**. Choose any day to see its full date, its holidays and its old Persian name.
-- **Swipe** right for the next month and left for the one before, as in a Persian book. On a keyboard, use the arrow keys.
-- Two buttons add the Gregorian (**میلادی**) and the Islamic lunar (**هجری قمری**) dates. The app remembers your choice.
-- **Red** days are Fridays and public holidays in Iran. **Underlined** days have a holiday or a festival. The festivals that Ferdowsi tells of link to their place in the [Shahnameh](https://jmazyar.github.io/Shahnameh/).
-- **سال** (the year) shows all twelve months in their four seasons, each with its painting. Choose a month to open it.
-- **تبدیل تاریخ** (convert a date) changes a Persian date into a Gregorian one, or the other way round.
+## منابع
 
-The calendar covers the years 1178 to 1501 (1799 to 2123). Religious holidays follow the sighting of the moon, so the official date in Iran can be a day earlier or later.
+- **تاریخ‌ها:** در خود برنامه و با قاعدهٔ کبیسهٔ ۳۳ساله حساب می‌شود و آزمون‌های برنامه همهٔ روزهای سال‌های ۱۳۰۰ تا ۱۵۰۰ را با تقویم درونی جاوااسکریپت می‌سنجد. تاریخ قمری از مرورگر گرفته می‌شود (تقویم ام‌القری).
+- **نگاره‌ها:** نگاره‌های ماه‌ها و فصل‌ها با هوش مصنوعی و به شیوهٔ نگارگری ایرانی کشیده شده است.
+- **قلم‌ها:** Alegreya Sans، Noto Nastaliq Urdu و وزیرمتن، با [پروانهٔ آزاد قلم SIL](web/fonts/OFL.txt).
 
-## Sources
+نادرستی دیدید؟ لطفاً [این‌جا گزارش دهید](https://github.com/jmazyar/Persian-Calendar/issues). راهنمای کار روی برنامه در [assets/README.md](assets/README.md) است.
 
-- **Dates:** worked out in the app with the 33-year leap rule, which its tests compare with the calendar built into JavaScript for every day from 1300 to 1500. The Islamic dates come from the browser (Umm al-Qura calendar).
-- **Paintings:** the months and seasons were painted with AI for the Shahnameh app, in the manner of Persian miniatures.
-- **Fonts:** Alegreya Sans, Noto Nastaliq Urdu and Vazirmatn, under the [SIL Open Font License](web/fonts/OFL.txt).
+## پروانه
 
-Found a mistake? Please [open an issue](https://github.com/jmazyar/Persian-Calendar/issues). To work on the app, see [assets/README.md](assets/README.md).
+برنامه و نگاره‌ها با [پروانهٔ MIT](LICENSE) منتشر شده‌اند. قلم‌ها پروانهٔ خود را دارند که در بالا آمده است.
 
-## License
-
-The app and the paintings are under the [MIT License](LICENSE). The fonts have their own license, named above.
+</div>
