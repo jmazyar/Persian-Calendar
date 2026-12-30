@@ -164,6 +164,19 @@ test("the install link opens today with the way to install", async () => {
   assert.equal(await page.locator("#install-help[open]").count(), 0);
 });
 
+test("after installing, the website stops offering it, until the app is removed", async () => {
+  await open();
+  const offers = () => page.locator(".offer:visible").count();
+  assert.ok((await page.locator(".offer").boundingBox()).height < 80, "only a slim line");
+  await page.evaluate(() => dispatchEvent(new Event("appinstalled")));
+  assert.equal(await offers(), 0);
+  await page.reload();
+  await page.waitForSelector("main h1");
+  assert.equal(await offers(), 0);
+  await page.evaluate(() => dispatchEvent(new Event("beforeinstallprompt"))); // the browser would install it again
+  assert.equal(await offers(), 1);
+});
+
 test("the installed app does not offer to install itself", async () => {
   await open();
   assert.equal(await page.locator("[data-install]:visible").count(), 1);
@@ -173,7 +186,7 @@ test("the installed app does not offer to install itself", async () => {
   });
   await page.reload();
   await page.waitForSelector("main h1");
-  assert.equal(await page.locator("[data-install]:visible, .offline:visible").count(), 0);
+  assert.equal(await page.locator("[data-install]:visible, .offer:visible").count(), 0);
 });
 
 test("nothing is wider than a phone’s screen, and every picture loads", async () => {

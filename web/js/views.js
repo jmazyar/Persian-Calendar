@@ -10,8 +10,7 @@ export function header({ page }) {
 }
 export const footer = () => `<span>${t.by}</span><a href="https://github.com/jmazyar/Persian-Calendar" lang="en">GitHub</a><a href="https://github.com/sponsors/jmazyar">${t.sponsor}</a>`;
 
-const offer = `<div class="band" aria-hidden="true"></div>
-<section class="offline"><div><h2>${t.offTitle}</h2><p>${t.offText}</p></div><div class="buttons"><button type="button" class="button gold" data-install>${t.install}</button></div></section>`;
+const offer = `<p class="offer"><span>${t.offer}</span> <button type="button" class="button gold" data-install>${t.install}</button></p>`;
 
 /** The days of the week, short, from Saturday. */
 const WEEK = ["ش", "ی", "د", "س", "چ", "پ", "ج"];

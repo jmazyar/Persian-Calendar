@@ -102,6 +102,8 @@ function askToInstall() {
 addEventListener("beforeinstallprompt", (event) => {
   event.preventDefault();
   installPrompt = event;
+  saved.set("installed", false); // a browser asks this only while the app is not installed: it may have been removed
+  markInstalled();
   if ($("#install-help").open) showInstallHelp(); // now with the button
 });
 
@@ -114,9 +116,11 @@ addEventListener("hashchange", () => {
 
 turnPagesIn(main);
 history.scrollRestoration = "manual";
-// The installed app does not offer to install itself. While it is being installed, the open page can become the app.
+// Once the app is installed, nothing offers to install it: neither in the app nor on the website in the same browser.
+// While it is being installed, the open page can become the app.
 const installed = matchMedia("(display-mode: standalone)");
-const markInstalled = () => document.documentElement.classList.toggle("installed", installed.matches);
+const markInstalled = () => document.documentElement.classList.toggle("installed", installed.matches || saved.get("installed") === true);
+addEventListener("appinstalled", () => { saved.set("installed", true); markInstalled(); });
 installed.addEventListener("change", markInstalled);
 markInstalled();
 $("#foot").innerHTML = views.footer();

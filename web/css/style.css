@@ -30,11 +30,9 @@ img { max-width: 100%; height: auto; }
 .red { background: var(--red); color: #fff7e2; } .red:hover { background: #97293a; }
 .red-line { border-color: var(--red); color: var(--red); } .red-line:hover { background: #ead9bb; }
 .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
-.band { height: 46px; background: #1a3277 url(../img/band.svg) center / auto 40px repeat-x; border-block: 3px solid var(--gold); }
 .paper { background: var(--paper); color: var(--ink); padding: 36px var(--side) 64px; }
 .paper.full { flex: 1; }
-.offline { padding: 40px var(--side); display: flex; flex-wrap: wrap; align-items: center; gap: 24px 64px; }
-.offline > div:first-child { flex: 1 1 380px; } .offline h2 { font-size: clamp(24px, 2.6vw, 30px); } .offline p { margin: 8px 0 0; font-size: 20px; max-width: 36em; }
+.offer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; margin: 0; padding: 10px var(--side); font-size: 16px; } .offer .button { min-height: 44px; padding: 4px 18px; font-size: 16px; }
 #foot { display: flex; flex-wrap: wrap; gap: 6px 26px; padding: 18px var(--side) max(26px, env(safe-area-inset-bottom)); border-top: 1px solid #3c549a; font-size: 16px; }
 .swipe-hint { display: none; margin: 14px 0 0; font-size: 16px; } @media (pointer: coarse) { .swipe-hint { display: block; } }
 .source { font-size: 16px; line-height: 1.7; margin: 20px 0 0; max-width: 60em; }
@@ -84,6 +82,6 @@ dialog { border: 3px solid var(--gold); background: var(--paper); color: var(--i
   .with-dates .small-month { display: block; } .with-dates .small-month > b { margin: 2px 0 8px; } .with-dates .small-month > b small { display: inline; margin-inline-start: 12px; }
   .day { min-height: 56px; } .day b { font-size: 21px; }
 }
-@media print { #top, #foot, .band, .offline, .buttons, .also, #convert { display: none; } }
-/* The installed app does not offer to install itself. */
-.installed .button[data-install], .installed :is(.offline, .band) { display: none; }
+@media print { #top, #foot, .offer, .buttons, .also, #convert { display: none; } }
+/* Once the app is installed, nothing offers to install it. */
+.installed .offer { display: none; }

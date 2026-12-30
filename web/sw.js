@@ -29,7 +29,6 @@ const FILES = [
   "icons/icon-192.png",
   "icons/icon-512.png",
   "icons/maskable-512.png",
-  "img/band.svg",
   "fonts/alegreyasans-400-latin.woff2",
   "fonts/alegreyasans-700-latin.woff2",
   "fonts/notonastaliqurdu-400-arabic.woff2",
