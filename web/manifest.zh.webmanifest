@@ -1,0 +1,18 @@
+{
+  "lang": "zh",
+  "dir": "ltr",
+  "name": "波斯历",
+  "short_name": "波斯历",
+  "description": "波斯历（伊朗阳历），附伊朗的假日和传统节日，界面为波斯文。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#101f52",
+  "theme_color": "#101f52",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
