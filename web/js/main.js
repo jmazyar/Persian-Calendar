@@ -56,10 +56,8 @@ function convertDate(form) {
   const date = { y: numberIn(form.year.value), m: numberIn(form.month.value), d: numberIn(form.day.value) };
   const answer = form.querySelector("#converted");
   if (!dates.isValid(kind, date)) { answer.textContent = t.badDate; return; }
-  const day = kind === "persian" ? dates.fromPersian(date) : dates.fromGregorian(date);
-  const p = dates.toPersian(day);
-  const other = kind === "persian" ? views.fullDate("gregorian", day, dates.toGregorian(day)) : views.fullDate("persian", day, p);
-  answer.innerHTML = `<a href="#/${p.y}-${p.m}-${p.d}">${other}</a>`;
+  const day = { persian: dates.fromPersian, gregorian: dates.fromGregorian, islamic: dates.fromIslamic }[kind](date);
+  answer.innerHTML = views.converted(kind, day);
 }
 
 // The place is kept with the page in the browser's history, for coming back to it.

@@ -50,6 +50,15 @@ export function toIslamic(day) {
   return { y: part.year, m: part.month, d: part.day };
 }
 
+/** The day of an Islamic date, or null when there is no such day. */
+export function fromIslamic({ y, m, d }) {
+  const n = (y - MOON_YEAR) * 12 + m - 1;
+  const guess = n >= 0 && n < moons.length - 1 ? moons[n] + d - 1
+    : Math.floor((11 * y + 3) / 30) + 354 * y + 30 * m - Math.floor((m - 1) / 2) + d - 492533; // the arithmetic rule
+  const found = toIslamic(guess);
+  return found.y === y && found.m === m && found.d === d ? guess : null;
+}
+
 /** Today where the reader is. */
 export const today = (now = new Date()) => fromGregorian({ y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate() });
 /** 0 = Saturday, the first day of the Persian week … 6 = Friday. */
@@ -57,6 +66,7 @@ export const weekday = (day) => (((day + 5) % 7) + 7) % 7;
 
 export const isValid = (kind, { y, m, d }) => {
   if (![y, m, d].every(Number.isInteger) || m < 1 || m > 12 || d < 1) return false;
+  if (kind === "islamic") { const day = d <= 30 && y > 0 ? fromIslamic({ y, m, d }) : null; return day !== null && toPersian(day) !== null; }
   if (kind === "persian") return y >= FIRST_YEAR && y <= LAST_YEAR && d <= monthLength(y, m);
   return y >= FIRST_YEAR + 622 && y <= LAST_YEAR + 621 && d <= new Date(Date.UTC(y, m, 0)).getUTCDate();
 };

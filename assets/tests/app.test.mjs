@@ -58,12 +58,27 @@ test("a month shows its festivals, turns the pages and converts dates", async ()
   for (const [name, value] of [["day", "20"], ["month", "۳"], ["year", "2024"]]) await page.fill(`[name="${name}"]`, value);
   await page.click("#convert button");
   assert.match(await text("#converted"), /چهارشنبه، ۱ فروردین ۱۴۰۳/);
+  assert.match(await text("#converted"), /چهارشنبه، ۹ رمضان ۱۴۴۵/);
+  await page.selectOption('[name="kind"]', "islamic"); // 1 Shawwal 1447, the feast at the end of Ramadan
+  for (const [name, value] of [["day", "۱"], ["month", "10"], ["year", "1447"]]) await page.fill(`[name="${name}"]`, value);
+  await page.click("#convert button");
+  assert.match(await text("#converted"), /شنبه، ۱ فروردین ۱۴۰۵\s+شنبه، ۲۱ مارس ۲۰۲۶/);
+  assert.equal(await page.getAttribute("#converted a", "href"), "#/1405-1-1");
   await page.fill('[name="day"]', "31");
   await page.fill('[name="month"]', "2");
   await page.click("#convert button");
   assert.match(await text("#converted"), /چنین تاریخی نیست/);
   await page.click('.buttons a[href="#/"]');
   await page.waitForSelector('.day[data-today][aria-current="date"]');
+  assert.match(await text(".day-info dl"), /فاصله تا امروز\s+امروز/);
+});
+
+test("on a phone, the chosen day is described right under the days", async () => {
+  await open("#/1405-7-16");
+  assert.ok(!(await page.isVisible(".chosen")), "beside the days on a wide screen");
+  await page.setViewportSize({ width: 390, height: 844 });
+  assert.match(await text(".chosen"), /پنجشنبه، ۱۶ مهر ۱۴۰۵.*مهرگان/s);
+  assert.ok((await page.getAttribute(".month-picture", "alt")).length > 20, "the painting is described");
 });
 
 test("a whole year is shown in seasons", async () => {
@@ -199,6 +214,14 @@ test("nothing is wider than a phone’s screen, and every picture loads", async 
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     assert.ok(wide <= 0, `${hash}: ${wide}px too wide`);
     assert.deepEqual(await page.evaluate(() => [...document.images].filter((i) => !i.naturalWidth).map((i) => i.src)), []);
+  }
+  for (const width of [390, 480, 600, 820, 901, 1100]) { // the paintings run out over the calendar
+    await page.setViewportSize({ width, height: 800 });
+    for (const hash of ["#/1405-12-1", "#/1405"]) {
+      await page.goto(url + hash);
+      const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      assert.ok(wide <= 0, `${hash} at ${width}px: ${wide}px too wide`);
+    }
   }
 });
 

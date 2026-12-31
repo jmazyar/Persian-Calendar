@@ -42,7 +42,7 @@ const SEASONS = ["spring", "summer", "autumn", "winter"];
 const seasonOf = (m) => Math.floor((m - 1) / 3);
 
 /** The painting of a month. Clouds, branches and flowers leave its frame, so nothing is drawn around it. */
-const monthPicture = (m, small = "") => `<img class="month-picture" src="img/months/${m}${small}.avif" alt="" width="${small ? 480 : 1200}" height="${small ? 320 : 800}" decoding="${small ? "async" : "sync"}">`;
+const monthPicture = (m, small = "") => `<img class="month-picture" src="img/months/${m}${small}.avif" alt="${small ? "" : t.paintings[m - 1]}" width="${small ? 480 : 1200}" height="${small ? 326 : 816}" decoding="${small ? "async" : "sync"}">`;
 /** Loads the paintings of the months before and after, so that they are there when the page is turned. */
 export const loadNeighbours = (day) => { const { m } = toPersian(day); for (const n of [m % 12 + 1, (m + 10) % 12 + 1]) new Image().src = `img/months/${n}.avif`; };
 
@@ -55,6 +55,13 @@ const spans = (also, days) => chosenOf(also).map(([kind, convert]) => span(kind,
 /** The same day in the other calendars, as small numbers: the Gregorian one in Latin digits, to tell them apart. */
 const otherDays = (also, day) => `${also.gregorian ? `<small lang="en">${toGregorian(day).d}</small>` : ""}${also.islamic ? `<small>${num(toIslamic(day).d)}</small>` : ""}`;
 const smallNumbers = (also) => (also.gregorian && also.islamic ? `<p class="key">${t.smallNumbers}</p>` : "");
+
+/** The answer of the date converter: the same day in the two other calendars, with a link to it. */
+export function converted(kind, day) {
+  const p = toPersian(day);
+  const lines = Object.entries({ persian: toPersian, ...OTHERS }).filter(([k]) => k !== kind).map(([k, convert]) => fullDate(k, day, convert(day)));
+  return `<a href="#/${p.y}-${p.m}-${p.d}">${lines.join("<br>")}</a>`;
+}
 
 /** The page for a whole year: its seasons, each with a wide painting and three small months. */
 export function calendarYear({ year, also }) {
@@ -95,17 +102,20 @@ export function calendar({ day, also }) {
     return `<a href="#/${x.y}-${x.m}-${x.d}" class="day${isOff(d, list) ? " off" : ""}${list.length ? " marked" : ""}"${d === day ? ' aria-current="date"' : ""}${d === now ? " data-today" : ""} aria-label="${esc(label)}"><b>${num(x.d)}</b>${otherDays(also, d)}</a>`;
   };
   const chosen = events.get(day);
+  const distance = t.fromToday(day - now, num(Math.abs(day - now)));
   const field = (name, max) => `<input name="${name}" inputmode="numeric" maxlength="${String(max).length}" autocomplete="off" required aria-label="${t[name]}" placeholder="${t[name]}">`;
   return `<section class="paper full"><div class="calendar">
 <div class="month">${monthPicture(p.m)}<div class="month-head">${turn(-1, t.prevMonth)}<div><h1 aria-live="polite">${NAMES.persian[p.m - 1]} ${num(p.y)}</h1><p><b class="season-name ${SEASONS[seasonOf(p.m)]}">${t.seasons[seasonOf(p.m)]}</b></p><p>${spans(also, days)}</p></div>${turn(1, t.nextMonth)}</div>${otherButtons(also)}
 <div class="grid">${NAMES.week.map((w, i) => `<span class="week"><abbr title="${w}">${WEEK[i]}</abbr></span>`).join("")}${"<span></span>".repeat(before)}${days.map(cell).join("")}</div>
+<p class="chosen"><b>${fullDate("persian", day, p)}</b><span>${distance}</span>${chosen.map((e) => `<span${e.off ? ' class="off"' : ""}>${esc(e.name)}</span>`).join("")}</p>
 ${smallNumbers(also)}<p class="swipe-hint">${t.swipe}</p>
 <p class="buttons"><a class="button red" href="#/">${t.today}</a> <a class="button red-line" href="#/${p.y}">${t.wholeYear(num(p.y))}</a></p></div>
 <div class="day-info"><h2>${fullDate("persian", day, p)}</h2>
-<dl>${chosenOf(also).map(([kind, convert]) => `<dt>${t[kind]}</dt><dd>${written(kind, convert(day))}</dd>`).join("")}${NAMES.day[p.d - 1] ? `<dt>${t.dayName}</dt><dd>${NAMES.day[p.d - 1]}</dd>` : ""}</dl>
+<dl>${chosenOf(also).map(([kind, convert]) => `<dt>${t[kind]}</dt><dd>${written(kind, convert(day))}</dd>`).join("")}${NAMES.day[p.d - 1] ? `<dt>${t.dayName}</dt><dd>${NAMES.day[p.d - 1]}</dd>` : ""}<dt>${t.distance}</dt><dd>${distance}</dd></dl>
 ${chosen.length ? `<ul class="events">${eventList(chosen)}</ul>` : ""}
 <h3>${t.thisMonth}</h3><ul class="events dated">${days.filter((d) => events.get(d).length).map((d) => `<li><a class="date" href="#/${p.y}-${p.m}-${toPersian(d).d}">${num(toPersian(d).d)}</a><ul>${eventList(events.get(d))}</ul></li>`).join("") || `<li>${t.noEvents}</li>`}</ul>
-<h3>${t.convert}</h3><form id="convert"><select name="kind" aria-label="${t.from}"><option value="persian">${t.persian}</option><option value="gregorian">${t.gregorian}</option></select>${field("day", 31)}${field("month", 12)}${field("year", LAST_YEAR + 621)}<button class="button red">${t.convertGo}</button><p role="status" id="converted"></p></form>
+<h3>${t.convert}</h3><form id="convert"><select name="kind" aria-label="${t.from}"><option value="persian">${t.persian}</option><option value="gregorian">${t.gregorian}</option><option value="islamic">${t.islamic}</option></select>${field("day", 31)}${field("month", 12)}${field("year", LAST_YEAR + 621)}<button class="button red">${t.convertGo}</button><p role="status" id="converted"></p></form>
+<h3>${t.painting}</h3><p class="painting">${t.paintings[p.m - 1]}</p>
 <p class="source">${t.moonNote}</p></div></div></section>${offer}`;
 }
 

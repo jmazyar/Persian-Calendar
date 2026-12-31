@@ -94,6 +94,19 @@ test("the Islamic dates are those of the official calendar of Iran", () => {
   assert.ok(jumps <= 2, `${jumps} jumps`);
 });
 
+test("Islamic dates convert back, and days that do not exist are refused", () => {
+  let missing = 0;
+  for (let day = c.fromPersian({ y: c.FIRST_YEAR, m: 1, d: 1 }); day <= c.fromPersian({ y: c.LAST_YEAR, m: 12, d: 29 }); day++) {
+    const back = c.fromIslamic(c.toIslamic(day));
+    if (back !== day) missing++;
+  }
+  assert.ok(missing <= 2, `${missing} days`); // where the official months begin and end, the two rules can overlap by a day
+  assert.equal(c.fromIslamic({ y: 1447, m: 10, d: 1 }), c.fromPersian({ y: 1405, m: 1, d: 1 }));
+  assert.ok(c.isValid("islamic", { y: 1448, m: 7, d: 13 }));
+  for (const date of [{ y: 1448, m: 7, d: 31 }, { y: 1448, m: 13, d: 1 }, { y: 1000, m: 1, d: 1 }, { y: 0, m: 1, d: 1 }, { y: 1600, m: 1, d: 1 }]) assert.ok(!c.isValid("islamic", date), JSON.stringify(date));
+  for (let m = 1; m <= 12; m++) assert.equal(c.isValid("islamic", { y: 1448, m, d: 30 }), c.toIslamic(c.fromIslamic({ y: 1448, m, d: 29 }) + 1).d === 30, String(m));
+});
+
 test("every page of every year is complete", async () => {
   const { calendar, calendarYear } = await import("../../web/js/views.js");
   const also = { gregorian: true, islamic: true };
