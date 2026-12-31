@@ -39,12 +39,13 @@ test("a month shows its festivals, turns the pages and converts dates", async ()
   await open("#/1405-1-1");
   assert.match(await text(".day-info h2"), /شنبه، ۱ فروردین ۱۴۰۵/);
   assert.equal(await page.locator(".day small").count(), 0, "only Persian dates at first");
+  assert.match(await text(".day-info dl"), /۲۱ مارس ۲۰۲۶[^]*۱ شوال ۱۴۴۷/, "the chosen day has them all");
   await page.click('[data-also="gregorian"]');
   await page.waitForSelector(".day small");
   assert.match(await text(".day-info dl"), /۲۱ مارس ۲۰۲۶/);
-  assert.doesNotMatch(await text(".calendar"), /شوال/);
+  assert.doesNotMatch(await text(".month-head"), /شوال/);
   await page.click('[data-also="islamic"]');
-  await page.waitForFunction(() => /شوال ۱۴۴۷/.test(document.querySelector(".day-info dl").innerText));
+  await page.waitForFunction(() => /شوال – ذی‌القعده ۱۴۴۷/.test(document.querySelector(".month-head").innerText));
   await page.reload();
   await page.waitForSelector('[data-also="islamic"][aria-pressed="true"]');
   await page.click('[data-also="islamic"]');
@@ -70,14 +71,13 @@ test("a month shows its festivals, turns the pages and converts dates", async ()
   assert.match(await text("#converted"), /چنین تاریخی نیست/);
   await page.click('.buttons a[href="#/"]');
   await page.waitForSelector('.day[data-today][aria-current="date"]');
-  assert.match(await text(".day-info dl"), /فاصله تا امروز\s+امروز/);
 });
 
 test("on a phone, the chosen day is described right under the days", async () => {
   await open("#/1405-7-16");
   assert.ok(!(await page.isVisible(".chosen")), "beside the days on a wide screen");
   await page.setViewportSize({ width: 390, height: 844 });
-  assert.match(await text(".chosen"), /پنجشنبه، ۱۶ مهر ۱۴۰۵.*مهرگان/s);
+  assert.match(await text(".chosen"), /پنجشنبه، ۱۶ مهر ۱۴۰۵\s+۸ اکتبر ۲۰۲۶، ۲۶ ربیع‌الثانی ۱۴۴۸\s+.*مهرگان/s);
   assert.ok((await page.getAttribute(".month-picture", "alt")).length > 20, "the painting is described");
 });
 

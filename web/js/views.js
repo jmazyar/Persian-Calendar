@@ -102,16 +102,16 @@ export function calendar({ day, also }) {
     return `<a href="#/${x.y}-${x.m}-${x.d}" class="day${isOff(d, list) ? " off" : ""}${list.length ? " marked" : ""}"${d === day ? ' aria-current="date"' : ""}${d === now ? " data-today" : ""} aria-label="${esc(label)}"><b>${num(x.d)}</b>${otherDays(also, d)}</a>`;
   };
   const chosen = events.get(day);
-  const distance = t.fromToday(day - now, num(Math.abs(day - now)));
+  const others = Object.entries(OTHERS).map(([kind, convert]) => [kind, written(kind, convert(day))]); // of the chosen day, always both
   const field = (name, max) => `<input name="${name}" inputmode="numeric" maxlength="${String(max).length}" autocomplete="off" required aria-label="${t[name]}" placeholder="${t[name]}">`;
   return `<section class="paper full"><div class="calendar">
 <div class="month">${monthPicture(p.m)}<div class="month-head">${turn(-1, t.prevMonth)}<div><h1 aria-live="polite">${NAMES.persian[p.m - 1]} ${num(p.y)}</h1><p><b class="season-name ${SEASONS[seasonOf(p.m)]}">${t.seasons[seasonOf(p.m)]}</b></p><p>${spans(also, days)}</p></div>${turn(1, t.nextMonth)}</div>${otherButtons(also)}
 <div class="grid">${NAMES.week.map((w, i) => `<span class="week"><abbr title="${w}">${WEEK[i]}</abbr></span>`).join("")}${"<span></span>".repeat(before)}${days.map(cell).join("")}</div>
-<p class="chosen"><b>${fullDate("persian", day, p)}</b><span>${distance}</span>${chosen.map((e) => `<span${e.off ? ' class="off"' : ""}>${esc(e.name)}</span>`).join("")}</p>
+<p class="chosen"><b>${fullDate("persian", day, p)}</b><span>${others.map(([, date]) => date).join("، ")}</span>${chosen.map((e) => `<span${e.off ? ' class="off"' : ""}>${esc(e.name)}</span>`).join("")}</p>
 ${smallNumbers(also)}<p class="swipe-hint">${t.swipe}</p>
 <p class="buttons"><a class="button red" href="#/">${t.today}</a> <a class="button red-line" href="#/${p.y}">${t.wholeYear(num(p.y))}</a></p></div>
 <div class="day-info"><h2>${fullDate("persian", day, p)}</h2>
-<dl>${chosenOf(also).map(([kind, convert]) => `<dt>${t[kind]}</dt><dd>${written(kind, convert(day))}</dd>`).join("")}${NAMES.day[p.d - 1] ? `<dt>${t.dayName}</dt><dd>${NAMES.day[p.d - 1]}</dd>` : ""}<dt>${t.distance}</dt><dd>${distance}</dd></dl>
+<dl>${others.map(([kind, date]) => `<dt>${t[kind]}</dt><dd>${date}</dd>`).join("")}${NAMES.day[p.d - 1] ? `<dt>${t.dayName}</dt><dd>${NAMES.day[p.d - 1]}</dd>` : ""}</dl>
 ${chosen.length ? `<ul class="events">${eventList(chosen)}</ul>` : ""}
 <h3>${t.thisMonth}</h3><ul class="events dated">${days.filter((d) => events.get(d).length).map((d) => `<li><a class="date" href="#/${p.y}-${p.m}-${toPersian(d).d}">${num(toPersian(d).d)}</a><ul>${eventList(events.get(d))}</ul></li>`).join("") || `<li>${t.noEvents}</li>`}</ul>
 <h3>${t.convert}</h3><form id="convert"><select name="kind" aria-label="${t.from}"><option value="persian">${t.persian}</option><option value="gregorian">${t.gregorian}</option><option value="islamic">${t.islamic}</option></select>${field("day", 31)}${field("month", 12)}${field("year", LAST_YEAR + 621)}<button class="button red">${t.convertGo}</button><p role="status" id="converted"></p></form>
