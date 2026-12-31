@@ -45,6 +45,16 @@ test("weekdays and festivals", () => {
   assert.match(names({ y: 1405, m: 1, d: 1 }), /نوروز/);
   assert.match(names({ y: 1405, m: 7, d: 16 }), /مهرگان/);
   assert.match(names({ y: 1403, m: 12, d: 28 }), /چهارشنبه‌سوری/); // 18 March 2025
+  assert.match(names({ y: 1405, m: 10, d: 4 }), /رودکی/);
+  assert.match(names({ y: 1405, m: 12, d: 25 }), /شاهنامه.*; .*پروین/); // two on one day
+  // The last day of a leap year is a holiday, and no other year has it.
+  assert.deepEqual(c.eventsOn(c.fromPersian({ y: 1403, m: 12, d: 30 })).filter((e) => /کبیسه/.test(e.name)).map((e) => e.off), [true]);
+  assert.doesNotMatch(names({ y: 1404, m: 12, d: 29 }), /کبیسه/);
+  // Modern days begin with what they remember.
+  for (const [m, d, first, name] of [[1, 12, 1358, /جمهوری/], [3, 14, 1368, /خمینی/], [3, 15, 1342, /قیام/], [11, 22, 1357, /انقلاب/], [12, 29, 1329, /نفت/]]) {
+    assert.match(names({ y: first, m, d }), name);
+    assert.doesNotMatch(names({ y: first - 1, m, d }), name);
+  }
   for (let y = 1390; y <= 1420; y++) {
     const all = c.month(y, 12).days.filter((d) => c.eventsOn(d).some((e) => /چهارشنبه‌سوری/.test(e.name)));
     assert.equal(all.length, 1, String(y));
