@@ -3,6 +3,7 @@
     python3 assets/tools/paintings.py FOLDER        (needs Pillow and NumPy)
 
 FOLDER holds 1.png to 12.png and s1.png to s4.png (the seasons), each with a painted frame and a transparent outside.
+Those that are not there keep the picture they have.
 Every frame of a month comes to the same place and width, so that nothing jumps when a page is turned.
 """
 import sys
@@ -60,4 +61,5 @@ def make(name):
 
 if __name__ == "__main__":
     with ProcessPoolExecutor(4) as pool:
-        print(*pool.map(make, [*map(str, range(1, 13)), "s1", "s2", "s3", "s4"]), sep="\n")
+        names = [*map(str, range(1, 13)), "s1", "s2", "s3", "s4"]
+        print(*pool.map(make, [n for n in names if (Path(sys.argv[1]) / f"{n}.png").exists()]), sep="\n")
