@@ -21,5 +21,6 @@ npm run live                      # compares the published site with web/ and op
 | [`web/manifest.*.webmanifest`](../web/) | The name of the installed app, one file for each language of the phone |
 | [`web/img/months/`](../web/img/months/) | The paintings of the months and seasons |
 | [`assets/tests/`](tests/) | Tests, the script that takes the screenshots, and the one that checks the published site |
+| [`assets/tools/fonts.py`](tools/fonts.py) | Makes the fonts small: only the letters that are needed |
 | [`assets/tools/icons.mjs`](tools/icons.mjs) | Draws the icon of the app |
 | [`assets/tools/buttons.mjs`](tools/buttons.mjs) | Draws the two buttons of the README, in [`assets/buttons/`](buttons/) |

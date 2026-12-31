@@ -58,6 +58,32 @@ test("the arrows to the next month are written once, as the browser mirrors them
   assert.match(html, /data-turn="prev">‹</);
 });
 
+test("the Islamic dates are those of the official calendar of Iran", () => {
+  // The first day of a month there, from calendar.ut.ac.ir and the printed calendars.
+  for (const [y, m, gregorian] of [[1346, 1, [1927, 7, 1]], [1347, 7, [1928, 12, 14]], [1442, 12, [2021, 7, 12]], [1446, 10, [2025, 3, 31]], [1447, 1, [2025, 6, 27]], [1448, 1, [2026, 6, 16]]]) {
+    const day = c.fromGregorian({ y: gregorian[0], m: gregorian[1], d: gregorian[2] });
+    assert.deepEqual(c.toIslamic(day), { y, m, d: 1 });
+  }
+  const dayOf = (year, name) => c.month(year, 1).days.concat(...Array.from({ length: 11 }, (_, i) => c.month(year, i + 2).days)).filter((d) => c.eventsOn(d).some((e) => e.name === name)).map((d) => { const p = c.toPersian(d); return `${p.m}/${p.d}`; });
+  assert.deepEqual(dayOf(1404, "عاشورا"), ["4/15"]);
+  assert.deepEqual(dayOf(1405, "عید فطر"), ["1/1", "12/19"]);
+  // All religious holidays, as published in Iran.
+  const published = { 1405: "1/1 1/2 1/25 3/6 3/14 4/3 4/4 5/13 5/21 5/22 5/30 6/8 8/22 10/2 10/16 11/4 12/9 12/19 12/20", 1406: "1/14 2/27 3/4 3/24 3/25 5/3 5/11 5/12 5/20 5/29 8/11 9/21 10/5 10/23 11/28 12/8 12/9" };
+  const lunar = new Set(c.LUNAR.map((e) => e[2]));
+  for (const [y, dates] of Object.entries(published)) {
+    const found = Array.from({ length: 12 }, (_, i) => c.month(Number(y), i + 1).days).flat().filter((d) => c.eventsOn(d).some((e) => lunar.has(e.name)));
+    assert.equal(found.map((d) => { const p = c.toPersian(d); return `${p.m}/${p.d}`; }).join(" "), dates, y);
+  }
+  // Day after day the Islamic date goes on by one or begins a new month, except where the official months begin and end.
+  let jumps = 0;
+  for (let day = c.fromPersian({ y: 1300, m: 1, d: 1 }), before = c.toIslamic(day - 1); day < c.fromPersian({ y: 1420, m: 1, d: 1 }); day++) {
+    const now = c.toIslamic(day);
+    if (!(now.d === before.d + 1 && now.m === before.m) && !(now.d === 1 && before.d >= 29 && now.m === (before.m % 12) + 1)) jumps++;
+    before = now;
+  }
+  assert.ok(jumps <= 2, `${jumps} jumps`);
+});
+
 test("every page of every year is complete", async () => {
   const { calendar, calendarYear } = await import("../../web/js/views.js");
   const also = { gregorian: true, islamic: true };

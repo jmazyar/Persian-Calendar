@@ -35,13 +35,13 @@ const FILES = [
   "fonts/vazirmatn-400-arabic.woff2",
 ];
 // The paintings of the twelve months, in two sizes, and of the four seasons.
-FILES.push(...Array.from({ length: 12 }, (_, i) => [`img/months/${i + 1}.webp`, `img/months/${i + 1}-small.webp`]).flat(), ...["spring", "summer", "autumn", "winter"].map((n) => `img/months/${n}.webp`));
+FILES.push(...Array.from({ length: 12 }, (_, i) => [`img/months/${i + 1}.avif`, `img/months/${i + 1}-small.avif`]).flat(), ...["spring", "summer", "autumn", "winter"].map((n) => `img/months/${n}.avif`));
 
 // On a very slow connection, the saved copy is used after this long instead of waiting on.
 const NETWORK_WAIT_MS = 3000;
 
 self.addEventListener("install", (event) => {
-  // Straight from the server, not from the browser's own (possibly older) copies.
+  // Always asks the server. What the page has just loaded is only confirmed, not sent a second time.
   event.waitUntil(saveAll());
   self.skipWaiting();
 });
@@ -60,7 +60,7 @@ async function saveAll() {
         if (copy && (await sha1(copy.clone())) === sums[file]) return cache.put(file, copy);
       }
     }
-    await cache.add(new Request(file, { cache: "reload" }));
+    await cache.add(new Request(file, { cache: "no-cache" }));
   }));
   const failed = done.find((x) => x.status === "rejected");
   if (failed) throw failed.reason; // the browser tries again later, and goes on from here

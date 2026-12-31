@@ -16,7 +16,7 @@ img { max-width: 100%; height: auto; }
 .skip { position: absolute; inset-inline-start: 8px; top: -80px; z-index: 5; background: var(--light-gold); color: var(--ink); padding: 10px 16px; }
 .skip:focus { top: 8px; }
 
-#top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 28px; padding: 10px var(--side); padding-top: max(10px, env(safe-area-inset-top)); }
+#top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 28px; padding: 10px var(--side); padding-top: max(10px, env(safe-area-inset-top)); min-height: 65px; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-size: 22px; }
 .brand img { flex: none; border-radius: 50%; }
 #top nav { display: flex; gap: 4px 26px; }
@@ -31,7 +31,7 @@ img { max-width: 100%; height: auto; }
 .red-line { border-color: var(--red); color: var(--red); } .red-line:hover { background: #ead9bb; }
 .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
 .paper { background: var(--paper); color: var(--ink); padding: 36px var(--side) 64px; }
-.paper.full { flex: 1; }
+.paper.full { flex: 1; } @media (scripting: enabled) { .about, #foot:empty { display: none; } main:has(.about) { background: var(--paper); } } /* nothing flashes or jumps while the app starts */
 .offer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; margin: 0; padding: 10px var(--side); font-size: 16px; } .offer .button { min-height: 44px; padding: 4px 18px; font-size: 16px; }
 #foot { display: flex; flex-wrap: wrap; gap: 6px 26px; padding: 18px var(--side) max(26px, env(safe-area-inset-bottom)); border-top: 1px solid #3c549a; font-size: 16px; }
 .swipe-hint { display: none; margin: 14px 0 0; font-size: 16px; } @media (pointer: coarse) { .swipe-hint { display: block; } }

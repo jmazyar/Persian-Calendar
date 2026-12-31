@@ -42,9 +42,9 @@ const SEASONS = ["spring", "summer", "autumn", "winter"];
 const seasonOf = (m) => Math.floor((m - 1) / 3);
 
 /** The painting of a month. Clouds, branches and flowers leave its frame, so nothing is drawn around it. */
-const monthPicture = (m, small = "") => `<img class="month-picture" src="img/months/${m}${small}.webp" alt="" width="${small ? 480 : 1200}" height="${small ? 320 : 800}" decoding="${small ? "async" : "sync"}">`;
+const monthPicture = (m, small = "") => `<img class="month-picture" src="img/months/${m}${small}.avif" alt="" width="${small ? 480 : 1200}" height="${small ? 320 : 800}" decoding="${small ? "async" : "sync"}">`;
 /** Loads the paintings of the months before and after, so that they are there when the page is turned. */
-export const loadNeighbours = (day) => { const { m } = toPersian(day); for (const n of [m % 12 + 1, (m + 10) % 12 + 1]) new Image().src = `img/months/${n}.webp`; };
+export const loadNeighbours = (day) => { const { m } = toPersian(day); for (const n of [m % 12 + 1, (m + 10) % 12 + 1]) new Image().src = `img/months/${n}.avif`; };
 
 /** The other calendars that can be shown beside the Persian one, with how a day becomes a date there. */
 const OTHERS = { gregorian: toGregorian, islamic: toIslamic };
@@ -70,7 +70,7 @@ export function calendarYear({ year, also }) {
   };
   const season = (_, i) => {
     const first = month(year, i * 3 + 1).days[0];
-    return `<section class="season"><img class="season-picture" src="img/months/${SEASONS[i]}.webp" alt="" width="1800" height="600" decoding="async"><h2 class="season-name ${SEASONS[i]}">${t.seasons[i]}${chosenOf(also).map(([kind, convert]) => `<small>${t.begins(written(kind, convert(first)))}</small>`).join("")}</h2>${[1, 2, 3].map((n) => small(i * 3 + n)).join("")}</section>`;
+    return `<section class="season"><img class="season-picture" src="img/months/${SEASONS[i]}.avif" alt="" width="1800" height="600" decoding="async"><h2 class="season-name ${SEASONS[i]}">${t.seasons[i]}${chosenOf(also).map(([kind, convert]) => `<small>${t.begins(written(kind, convert(first)))}</small>`).join("")}</h2>${[1, 2, 3].map((n) => small(i * 3 + n)).join("")}</section>`;
   };
   const ends = [month(year, 1).days[0], month(year, 12).days.at(-1)];
   return `<section class="paper full"><div class="year${chosenOf(also).length ? " with-dates" : ""}">

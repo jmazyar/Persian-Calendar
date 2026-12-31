@@ -29,9 +29,23 @@ export function toGregorian(day) {
   return { y: date.getUTCFullYear(), m: date.getUTCMonth() + 1, d: date.getUTCDate() };
 }
 
-// The Islamic date comes from the browser. Iran follows the sighting of the moon, so it may be a day off.
-const islamic = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn", { timeZone: "UTC", year: "numeric", month: "numeric", day: "numeric" });
+// Iran's Islamic months begin when the moon is sighted there, so no rule gives them. These are the months of its official
+// calendar (University of Tehran) for the Islamic years 1346 to 1449: 1306 to early 1407 in the Persian calendar. The newest are
+// foretold and can still change by a day. Three hexadecimal digits a year, one bit a month: 1 = 30 days, 0 = 29.
+const MOON_YEAR = 1346, MOON = "6e4b6a5b52b6996d4adc57527a536a9ad54da95d49da55b2ad5556a5752b695b4ab6556b2ad54ec9754b6a56d2ad94dd25792da95" +
+  "b52b693749764b725754b6a56d2aea4ed26d935d25d51ba95d4ab5536a9764aea5752ba95b52b5a56d26e536a9d54d56a574a7c47" +
+  "d26e54da65672b6937497655aaab652ec97546ea36ca6d52dd25d52da55d4ab6937497a4bb25b52b665ad2ae94ed16e8aea96c";
+const moons = [-15525]; // the first day of each month, and of the one after the last
+for (const year of MOON.match(/.../g)) for (let bit = 11; bit >= 0; bit--) moons.push(moons.at(-1) + 29 + ((parseInt(year, 16) >> bit) & 1));
+
+// In other years it comes from the browser, by the arithmetic rule that is nearest to Iran's calendar; it may be a day off.
+const islamic = new Intl.DateTimeFormat("en-u-ca-islamic-civil-nu-latn", { timeZone: "UTC", year: "numeric", month: "numeric", day: "numeric" });
 export function toIslamic(day) {
+  if (day >= moons[0] && day < moons.at(-1)) {
+    let n = Math.floor((day - moons[0]) / 30); // the month, or a little before it
+    while (moons[n + 1] <= day) n++;
+    return { y: MOON_YEAR + Math.floor(n / 12), m: (n % 12) + 1, d: day - moons[n] + 1 };
+  }
   const part = Object.fromEntries(islamic.formatToParts(day * DAY).map((p) => [p.type, parseInt(p.value, 10)]));
   return { y: part.year, m: part.month, d: part.day };
 }

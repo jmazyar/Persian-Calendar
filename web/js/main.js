@@ -40,7 +40,10 @@ function show({ keepPlace = false } = {}) {
   main.innerHTML = page === "month" ? views.calendar({ day, also }) : page === "year" ? views.calendarYear({ year, also }) : views.missing();
   document.title = location.hash.length > 2 && !install && page !== "missing" ? `${$("main h1").textContent} · ${t.name}` : t.homeTitle;
   if (shown !== undefined && !keepPlace) ((turned && shown === page && $(`[data-turn="${turned}"]`)) || main).focus({ preventScroll: true });
-  if (page === "month") views.loadNeighbours(day);
+  if (page === "month") { // once this month's painting is there, so that they do not slow it down
+    const picture = $(".month-picture"), next = () => { if (picture.isConnected) views.loadNeighbours(day); };
+    if (picture.complete) next(); else picture.addEventListener("load", next, { once: true });
+  }
   if (back) scrollTo(0, back.y);
   else if (shown !== page) scrollTo(0, 0); // turning a month or year keeps the place
   shown = page;

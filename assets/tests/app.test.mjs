@@ -81,7 +81,7 @@ test("a whole year is shown in seasons", async () => {
   assert.deepEqual(await first(), ["۱", "21"]);
   await page.click('[data-also="islamic"]');
   await page.waitForFunction(() => document.querySelectorAll(".small-month .grid small").length === 730);
-  assert.deepEqual(await first(), ["۱", "21", "۲"]);
+  assert.deepEqual(await first(), ["۱", "21", "۱"]);
   assert.match(await page.locator(".small-month > b").first().textContent(), /^فروردین مارس – آوریل ۲۰۲۶ شوال/); // with spaces: otherwise the words join on a phone
   await page.click('.month-head [data-turn="prev"]');
   await heading(/۱۴۰۴/);

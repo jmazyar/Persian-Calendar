@@ -3,6 +3,7 @@
 //   node assets/serve.mjs 9000     → use another port
 // (Any static server works too, for example: cd web && python3 -m http.server)
 import { createServer } from "node:http";
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -16,7 +17,7 @@ const types = {
   ".webmanifest": "application/manifest+json",
   ".svg": "image/svg+xml",
   ".png": "image/png",
-  ".webp": "image/webp",
+  ".avif": "image/avif",
   ".woff2": "font/woff2",
   ".txt": "text/plain; charset=utf-8",
 };
@@ -45,7 +46,9 @@ export function startServer(port = 8000, instead = () => undefined) {
         res.end(part);
         return;
       }
-      res.writeHead(200, { ...headers, "Content-Length": body.length });
+      const ETag = `"${createHash("sha1").update(body).digest("hex")}"`; // an unchanged file is not sent again, as on GitHub Pages
+      if (req.headers["if-none-match"] === ETag) { res.writeHead(304, { ETag }).end(); return; }
+      res.writeHead(200, { ...headers, ETag, "Content-Length": body.length });
       res.end(body);
     } catch {
       res.writeHead(404).end("Not found");
