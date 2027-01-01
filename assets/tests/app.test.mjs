@@ -73,11 +73,9 @@ test("a month shows its festivals, turns the pages and converts dates", async ()
   await page.waitForSelector('.day[data-today][aria-current="date"]');
 });
 
-test("the chosen day is described once, and the painting only for screen readers", async () => {
+test("the chosen day is described once", async () => {
   await open("#/1405-7-16", { viewport: { width: 390, height: 844 } });
   assert.equal((await text("main")).split("۸ اکتبر ۲۰۲۶").length, 2);
-  const painting = await page.getAttribute(".month-picture", "alt");
-  assert.ok(painting.length > 20 && !(await text("main")).includes(painting));
 });
 
 test("a whole year is shown in seasons", async () => {

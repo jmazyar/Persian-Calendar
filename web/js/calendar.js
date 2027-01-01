@@ -6,7 +6,7 @@ const DAY = 86400000;
 /** The years the 33-year leap rule below is exact for (1502 is the first after them that differs). */
 export const FIRST_YEAR = 1178, LAST_YEAR = 1501;
 
-export const isLeap = (y) => (25 * y + 11) % 33 < 8;
+const isLeap = (y) => (25 * y + 11) % 33 < 8;
 export const monthLength = (y, m) => (m <= 6 ? 31 : m <= 11 || isLeap(y) ? 30 : 29);
 
 // The day number of 1 Farvardin of every year, counted from 1 Farvardin 1403 = 20 March 2024.
@@ -81,7 +81,7 @@ export const NAMES = {
 };
 
 /** Month, day, whether it is a public holiday in Iran, and the name. */
-export const SOLAR = [
+const SOLAR = [
   [1, 1, 1, "نوروز؛ در شاهنامه جمشید آن را بنیاد می‌نهد"],
   [1, 2, 1, "تعطیلات نوروز"], [1, 3, 1, "تعطیلات نوروز"], [1, 4, 1, "تعطیلات نوروز"],
   [1, 12, 1, "روز جمهوری اسلامی"],

@@ -17,7 +17,7 @@ const WEEK = ["ش", "ی", "د", "س", "چ", "پ", "ج"];
 
 const written = (kind, date) => `${num(date.d)} ${NAMES[kind][date.m - 1]} ${num(date.y)}`;
 /** The same with the day of the week in front. */
-export const fullDate = (kind, day, date) => `${NAMES.week[weekday(day)]}، ${written(kind, date)}`;
+const fullDate = (kind, day, date) => `${NAMES.week[weekday(day)]}، ${written(kind, date)}`;
 
 /** The months a Persian month covers in another calendar, such as “March – April 2026”. */
 function span(kind, convert, days) {
@@ -42,7 +42,7 @@ const SEASONS = ["spring", "summer", "autumn", "winter"];
 const seasonOf = (m) => Math.floor((m - 1) / 3);
 
 /** The painting of a month. Clouds, branches and flowers leave its frame, so nothing is drawn around it. */
-const monthPicture = (m, small = "") => `<img class="month-picture" src="img/months/${m}${small}.avif" alt="${small ? "" : t.paintings[m - 1]}" width="${small ? 480 : 1200}" height="${small ? 326 : 816}" decoding="${small ? "async" : "sync"}">`;
+const monthPicture = (m, small = "") => `<img class="month-picture" src="img/months/${m}${small}.avif" alt="" width="${small ? 480 : 1200}" height="${small ? 326 : 816}" decoding="${small ? "async" : "sync"}">`;
 /** Loads the paintings of the months before and after, so that they are there when the page is turned. */
 export const loadNeighbours = (day) => { const { m } = toPersian(day); for (const n of [m % 12 + 1, (m + 10) % 12 + 1]) new Image().src = `img/months/${n}.avif`; };
 
