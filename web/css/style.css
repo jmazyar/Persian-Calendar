@@ -64,7 +64,6 @@ img { max-width: 100%; height: auto; }
 .small-month > b small { display: block; font-weight: 400; font-size: 14px; line-height: 1.5; }
 .with-dates .small-month .grid { gap: 5px 1px; } .with-dates .grid > span { display: grid; grid-template-columns: 1fr 1fr; justify-items: center; align-content: start; } .with-dates .grid > span > b { grid-column: 1 / -1; font-size: 17px; line-height: 1.5; }
 .with-dates .grid small { font-weight: 400; font-size: 12px; line-height: 1.25; } .with-dates .grid small:last-child:nth-child(2) { grid-column: 1 / -1; }
-.painting { margin: 0; }
 .day-info h2 { font-size: 23px; } .day-info h3 { font-size: 19px; margin: 26px 0 8px; }
 .day-info dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 24px; margin: 12px 0; } .day-info dd { margin: 0; font-weight: 700; }
 .events { margin: 0; padding: 0; list-style: none; line-height: 1.5; } .events .off { color: var(--red); } .events li { padding: 3px 0; }

@@ -114,7 +114,6 @@ ${smallNumbers(also)}<p class="swipe-hint">${t.swipe}</p>
 ${chosen.length ? `<ul class="events">${eventList(chosen)}</ul>` : ""}
 <h3>${t.thisMonth}</h3><ul class="events dated">${days.filter((d) => events.get(d).length).map((d) => `<li><a class="date" href="#/${p.y}-${p.m}-${toPersian(d).d}">${num(toPersian(d).d)}</a><ul>${eventList(events.get(d))}</ul></li>`).join("") || `<li>${t.noEvents}</li>`}</ul>
 <h3>${t.convert}</h3><form id="convert"><select name="kind" aria-label="${t.from}"><option value="persian">${t.persian}</option><option value="gregorian">${t.gregorian}</option><option value="islamic">${t.islamic}</option></select>${field("day", 31)}${field("month", 12)}${field("year", LAST_YEAR + 621)}<button class="button red">${t.convertGo}</button><p role="status" id="converted"></p></form>
-<h3>${t.painting}</h3><p class="painting">${t.paintings[p.m - 1]}</p>
 <p class="source">${t.moonNote}</p></div></div></section>${offer}`;
 }
 
