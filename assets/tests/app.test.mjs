@@ -73,12 +73,10 @@ test("a month shows its festivals, turns the pages and converts dates", async ()
   await page.waitForSelector('.day[data-today][aria-current="date"]');
 });
 
-test("on a phone, the chosen day is described right under the days", async () => {
-  await open("#/1405-7-16");
-  assert.ok(!(await page.isVisible(".chosen")), "beside the days on a wide screen");
-  await page.setViewportSize({ width: 390, height: 844 });
-  assert.match(await text(".chosen"), /پنجشنبه، ۱۶ مهر ۱۴۰۵\s+۸ اکتبر ۲۰۲۶، ۲۶ ربیع‌الثانی ۱۴۴۸\s+.*مهرگان/s);
-  assert.ok((await page.getAttribute(".month-picture", "alt")).length > 20, "the painting is described");
+test("the chosen day is described once, and the painting too", async () => {
+  await open("#/1405-7-16", { viewport: { width: 390, height: 844 } });
+  assert.equal((await text("main")).split("۸ اکتبر ۲۰۲۶").length, 2);
+  assert.ok((await page.getAttribute(".month-picture", "alt")).length > 20);
 });
 
 test("a whole year is shown in seasons", async () => {

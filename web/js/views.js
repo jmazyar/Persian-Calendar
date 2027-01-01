@@ -107,7 +107,6 @@ export function calendar({ day, also }) {
   return `<section class="paper full"><div class="calendar">
 <div class="month">${monthPicture(p.m)}<div class="month-head">${turn(-1, t.prevMonth)}<div><h1 aria-live="polite">${NAMES.persian[p.m - 1]} ${num(p.y)}</h1><p><b class="season-name ${SEASONS[seasonOf(p.m)]}">${t.seasons[seasonOf(p.m)]}</b></p><p>${spans(also, days)}</p></div>${turn(1, t.nextMonth)}</div>${otherButtons(also)}
 <div class="grid">${NAMES.week.map((w, i) => `<span class="week"><abbr title="${w}">${WEEK[i]}</abbr></span>`).join("")}${"<span></span>".repeat(before)}${days.map(cell).join("")}</div>
-<p class="chosen"><b>${fullDate("persian", day, p)}</b><span>${others.map(([, date]) => date).join("، ")}</span>${chosen.map((e) => `<span${e.off ? ' class="off"' : ""}>${esc(e.name)}</span>`).join("")}</p>
 ${smallNumbers(also)}<p class="swipe-hint">${t.swipe}</p>
 <p class="buttons"><a class="button red" href="#/">${t.today}</a> <a class="button red-line" href="#/${p.y}">${t.wholeYear(num(p.y))}</a></p></div>
 <div class="day-info"><h2>${fullDate("persian", day, p)}</h2>
